@@ -1,5 +1,11 @@
 A node represents a host or a router in the network simulation. It contains a list of links, a set of protocol handlers, and a forwarding table. The main functions of the node are to (a) receive packets that are addressed to it and (b) forward packets that are destined for other nodes.
 
+To create a Node, call:
+
+```
+Node()
+```
+
 ## Links
 
 ```

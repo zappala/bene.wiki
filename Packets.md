@@ -1,0 +1,11 @@
+A packet represents an IP packet in the network simulation. It contains a source address and port, destination address and port, identifier, protocol field, length, and the body of the packet.
+
+To create a Packet(), call:
+
+```
+Packet(source_address,source_port,destination_address,destination_port,ident,protocol,body,length)
+```
+
+The source and destination addresses, as well as the source and destination ports, are integers. The identifier is an integer that can be used for debugging. The protocol is a string that specifies which handler to call in the destination node's protocol table. The body is a string and the length is an integer. 
+
+The packet also contains some fields that can be used for measurements.

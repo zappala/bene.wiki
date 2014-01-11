@@ -22,7 +22,7 @@ add_protocol(protocol,handler)
 delete_protocol(protocol):
 ```
 
-Add or delete a protocol handler. A _protocol_ is a string identifier and a _handler_ is an object. When a packet arrives at its destination, the protocol field in the packet specifies which handler object should be called. The node calls the _handle_packet()_ method on this object.
+Add or delete a protocol handler. A _protocol_ is a string identifier and a _handler_ is an object. When a packet arrives at its destination, the protocol field in the packet specifies which handler object should be called. The node calls the *handle_packet()* method on this object.
 
 ## Forwarding Table
 
@@ -35,4 +35,4 @@ Add or delete a forwarding entry for the node. The forwarding entry is given by 
 
 ## Handling packets
 
-By convention, any object can be given a packet to handle using its _handle_packet()_ method. When the handle_packet() method is called on a node, it compares the packet's destination address to the address for each of its links. If a match is found, the packet belongs to this node, so the corresponding packet handler is called, based on the protocol field in the packet. If no match is found, the node uses the forwarding table to send the packet on the link that leads toward the packet's destination.
+By convention, any object can be given a packet to handle using its *handle_packet()* method. When the handle_packet() method is called on a node, it compares the packet's destination address to the address for each of its links. If a match is found, the packet belongs to this node, so the corresponding packet handler is called, based on the protocol field in the packet. If no match is found, the node uses the forwarding table to send the packet on the link that leads toward the packet's destination.

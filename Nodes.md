@@ -1,4 +1,4 @@
-A node represents a host or a router in the network simulation. It contains a list of links, a set of protocol handlers, and a forwarding table. When the node receives a packet, it uses the destination address to determine if the packet has arrived at its destination. If so, then the node calls the protocol handler specified by the packet's protocol field. Otherwise, it uses the destination address to look up a matching entry in the forwarding table, which specifies a link to forward the packet toward its destination.
+A node represents a host or a router in the network simulation. It contains a list of links, a set of protocol handlers, and a forwarding table. The main functions of the node are to (a) receive packets that are addressed to it and (b) forward packets that are destined for other nodes.
 
 ## Links
 

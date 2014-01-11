@@ -4,7 +4,7 @@ Bene is a simple, event-driven, packet-level network simulator. The goal of the 
 
 ## Installation
 
-All that you need is Python 2.7. Simply clone the repository and you should have all the code you need.
+All that you need is Python 2.7. Simply clone the repository to get the latest Bene release:
 
 ```
 git clone https://github.com/zappala/bene.git

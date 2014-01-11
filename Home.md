@@ -15,6 +15,6 @@ git clone https://github.com/zappala/bene.git
 * [[Simulation Basics|Simulation Basics]]
 * [[Scheduler|Scheduler]]
 * [[Nodes|Nodes]]
-* [[Links||Links]]
-* [[Packets||Packets]]
+* [[Links|Links]]
+* [[Packets|Packets]]
 

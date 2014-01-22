@@ -6,7 +6,7 @@ To create a link, call:
 Link(address,startpoint,endpoint,queue_size,bandwidth,propagation)
 ```
 
-The address is an integer, and the startpoint and endpoint are node objects. The queue size is given in terms of packets, the bandwidth in terms of bytes per second, and the propagation delay in terms of seconds.
+The address is an integer, and the startpoint and endpoint are node objects. The queue size is given in terms of packets, the bandwidth in terms of bits per second, and the propagation delay in terms of seconds.
 
 ## Handling Packets
 

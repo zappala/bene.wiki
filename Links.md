@@ -3,10 +3,20 @@ A link represents a unidirectional connection between two nodes in the network s
 To create a link, call:
 
 ```
-Link(address,startpoint,endpoint,queue_size,bandwidth,propagation)
+Link(address,startpoint,endpoint,queue_size,bandwidth,propagation,loss)
 ```
 
 The address is an integer, and the startpoint and endpoint are node objects. The queue size is given in terms of packets, the bandwidth in terms of bits per second, and the propagation delay in terms of seconds.
+The loss rate is a floating point number between 0 and 1, representing the percent of random packet loss.
+
+## Link status
+
+The link includes methods to bring the link down (it has failed) or up (it has recovered). To use these methods, schedule an event:
+
+```
+Sim.scheduler.add(delay=1, event=None, handler=n1.links[0].down)
+Sim.scheduler.add(delay=2, event=None, handler=n1.links[0].up)
+```
 
 ## Handling Packets
 

@@ -24,7 +24,7 @@ add_protocol(protocol,handler)
 delete_protocol(protocol):
 ```
 
-Add or delete a protocol handler. A _protocol_ is a string identifier and a _handler_ is an object. When a packet arrives at its destination, the protocol field in the packet specifies which handler object should be called. The node calls the *handle_packet()* method on this object.
+Add or delete a protocol handler. A _protocol_ is a string identifier and a _handler_ is an object. When a packet arrives at its destination, the protocol field in the packet specifies which handler object should be called. The node calls the receive_packet()* method on this object.
 
 ## Forwarding Table
 
@@ -37,4 +37,4 @@ Add or delete a forwarding entry for the node. The forwarding entry is given by 
 
 ## Handling packets
 
-By convention, any object can be given a packet from its upper layer protocol using its *send_packet()* method. Likewise, any object can be given a packet from its lower layer protocol usings *receive_packet()* method. When the send_packet() method is called on a node, it forwards the packet based on the packet's destination address and the node's forwarding table. When the node's receive_packet() method is called, it first uses the destination address to determine if the packet belongs to this node, and if so, the receive_packet() method is called on upper layer protocol, based on the protocol field in the packet. Otherwise, the node forwards the packet toward its destination.
+By convention, any object can be given a packet from its upper layer protocol using its *send_packet()* method. Likewise, any object can be given a packet from its lower layer protocol using *receive_packet()* method. When the *send_packet()* method is called on a node, it forwards the packet based on the packet's destination address and the node's forwarding table. When the node's *receive_packet()* method is called, it first uses the destination address to determine if the packet belongs to this node, and if so, the *receive_packet()* method is called on upper layer protocol, based on the protocol field in the packet. Otherwise, the node forwards the packet toward its destination.

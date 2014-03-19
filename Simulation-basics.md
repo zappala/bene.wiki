@@ -9,3 +9,7 @@ For example, if node is handling a packet at time _t1_, the handler for this eve
 To start the simulation, you simply add the first event to the queue, and then this event will schedule additional events. The simulation ends when all events have been handled (the event queue is empty), or you may choose to run it for a defined length of time.
 
 Because the simulator is event-driven, you must write all your code to be event-driven as well. Anything that occurs in a handler for an event at time _t1_ takes places instantaneously at _t1_. If you need to simulate some event that should take _delay_ seconds, then schedule a new event at _t1 + delay_, which represents the finish time of that event.
+
+## Layers
+
+The simulator includes an application layer, transport layer (transport.py, connection.py, stopandwait.py), network layer (node.py), and link layer (link.py). By convention, any object can be given a packet from its upper layer protocol using its *send_packet()* method. Likewise, any object can be given a packet from its lower layer protocol using *receive_packet()* method. 

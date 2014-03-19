@@ -3,8 +3,10 @@ A node represents a host or a router in the network simulation. It contains a li
 To create a Node, call:
 
 ```
-Node()
+Node(hostname='n1')
 ```
+
+The hostname argument provides a name to identify the node. There is currently no functionality similar to DNS that provides mapping of host names to addresses.
 
 ## Links
 
@@ -35,4 +37,4 @@ Add or delete a forwarding entry for the node. The forwarding entry is given by 
 
 ## Handling packets
 
-By convention, any object can be given a packet to handle using its *handle_packet()* method. When the handle_packet() method is called on a node, it compares the packet's destination address to the address for each of its links. If a match is found, the packet belongs to this node, so the corresponding packet handler is called, based on the protocol field in the packet. If no match is found, the node uses the forwarding table to send the packet on the link that leads toward the packet's destination.
+By convention, any object can be given a packet from its upper layer protocol using its *send_packet()* method. Likewise, any object can be given a packet from its lower layer protocol usings *receive_packet()* method. When the send_packet() method is called on a node, it forwards the packet based on the packet's destination address and the node's forwarding table. When the node's receive_packet() method is called, it first uses the destination address to determine if the packet belongs to this node, and if so, the receive_packet() method is called on upper layer protocol, based on the protocol field in the packet. Otherwise, the node forwards the packet toward its destination.

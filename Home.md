@@ -16,5 +16,6 @@ git clone https://github.com/zappala/bene.git
 * [[Scheduler|Scheduler]]
 * [[Nodes|Nodes]]
 * [[Links|Links]]
+* [[Network Configuration|Network Configuration]]
 * [[Packets|Packets]]
 

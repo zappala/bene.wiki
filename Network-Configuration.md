@@ -1,3 +1,5 @@
+# Format
+
 To configure a network, use the following format:
 
     # n1 -- n2
@@ -32,3 +34,9 @@ Any link parameters can be given in any order, so this is also valid:
     n1 n2 100packets 10ms 10Gbps
 
 Lines starting with "#" are ignored.
+
+# Syntax
+
+Use the following syntax:
+
+    net = Network('../networks/one-hop.txt')

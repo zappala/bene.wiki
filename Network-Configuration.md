@@ -92,8 +92,9 @@ This lets you send packets from n1 to n2. You will likewise need:
 to forward packets from n2 to n1.
 
 
-# Syntax
+## Routing Errors
 
-Use the following syntax:
+If packets are not being delivered as expected, this means you do not have the forwarding table entries setup properly. For example, if n1 receives a packet going to n2 (more specifically, one of its addresses),but n1 has no forwarding table entry for this address, it will drop the packet.
 
-    net = Network('../networks/one-hop.txt')
+If packets are looping forever unexpectedly, this likely means you do not have the forwarding table entries setup properly. For example, if you tried to create a forwarding entry to send packets from n1 to n3, and used *n3.get_address('n1')*, but there is no link from n1 to n3, then the address will be set to zero. This is the same as the broadcast address, so packets will be broadcasted and will loop indefinitely.
+

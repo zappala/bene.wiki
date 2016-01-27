@@ -17,7 +17,7 @@ Sets the current simulator time back to zero.
 current_time()
 ```
 
-Returns the current simulation time.
+Returns the current simulation time in seconds.
 
 ```
 add(delay,event,handler)
